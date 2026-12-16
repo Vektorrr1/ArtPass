@@ -1,0 +1,95 @@
+@use 'promenljive' as *;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: $tekst;
+  background-color: $pozadina;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: normal;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: 34px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+.sadrzaj {
+  max-width: $sirina-sajta;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.napomena {
+  color: $tekst-sporedni;
+}
+
+// ---------- navigacija ----------
+
+.navigacija {
+  background-color: $tekst;
+  color: $pozadina;
+
+  &__sadrzaj {
+    max-width: $sirina-sajta;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+  }
+
+  &__logo {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 24px;
+    color: $pozadina;
+    text-decoration: none;
+
+    span {
+      color: $akcenat;
+    }
+  }
+
+  &__linkovi {
+    display: flex;
+    gap: 22px;
+    margin-right: auto;
+
+    a {
+      color: $ivica;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+
+      &:hover {
+        color: $papir;
+      }
+
+      // klasu active dodaje NavLink linku stranice koja je otvorena
+      &.active {
+        color: $papir;
+        border-bottom-color: $akcenat;
+      }
+    }
+  }
+}
