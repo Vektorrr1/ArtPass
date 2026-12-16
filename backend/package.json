@@ -1,0 +1,26 @@
+{
+  "name": "artpass-backend",
+  "version": "1.0.0",
+  "description": "ArtPass - REST API za izložbe i karte",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "kreiraj-bazu": "sequelize-cli db:create",
+    "migracije": "sequelize-cli db:migrate",
+    "pocetni-podaci": "sequelize-cli db:seed:all"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.27.0",
+    "nodemailer": "^10.6.7",
+    "qrcode": "^1.5.4",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "sequelize-cli": "^6.6.5"
+  }
+}
