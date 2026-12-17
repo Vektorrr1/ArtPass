@@ -1,5 +1,12 @@
 @use 'promenljive' as *;
 
+// Beli okvir u kome stoje forme, tabele i detalji izložbe.
+@mixin okvir {
+  background-color: $papir;
+  border: 1px solid $ivica;
+  border-radius: $zaobljenje;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -91,5 +98,123 @@ p {
         border-bottom-color: $akcenat;
       }
     }
+  }
+
+  &__korisnik {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+}
+
+// ---------- dugme ----------
+
+.dugme {
+  display: inline-block;
+  padding: 9px 18px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: $zaobljenje;
+  cursor: pointer;
+
+  &--glavno {
+    background-color: $akcenat;
+    color: $papir;
+
+    &:hover {
+      background-color: $akcenat-tamni;
+    }
+  }
+
+  &--sporedno {
+    background-color: $papir;
+    color: $tekst;
+    border-color: $ivica;
+
+    &:hover {
+      border-color: $tekst;
+    }
+  }
+
+  &--malo {
+    padding: 5px 12px;
+    font-size: 14px;
+  }
+}
+
+.link {
+  padding: 0;
+  font: inherit;
+  color: $akcenat;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+// ---------- polje forme ----------
+
+.polje {
+  display: block;
+  margin-bottom: 14px;
+
+  &__natpis {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 9px 10px;
+    font: inherit;
+    color: $tekst;
+    background-color: $papir;
+    border: 1px solid $ivica;
+    border-radius: $zaobljenje;
+
+    &:focus {
+      outline: 2px solid $akcenat;
+      outline-offset: 1px;
+    }
+  }
+}
+
+// ---------- poruke ----------
+
+.poruka {
+  padding: 10px 14px;
+  margin: 14px 0;
+  border-left: 4px solid;
+  border-radius: $zaobljenje;
+  background-color: $papir;
+
+  &--uspeh {
+    border-color: $zelena;
+    color: $zelena;
+  }
+
+  &--greska {
+    border-color: $crvena;
+    color: $crvena;
+  }
+}
+
+// ---------- panel za prijavu ----------
+
+.uski-panel {
+  @include okvir;
+  max-width: 440px;
+  margin: 20px auto 0;
+  padding: 26px 28px;
+
+  .napomena {
+    margin-top: 16px;
   }
 }
