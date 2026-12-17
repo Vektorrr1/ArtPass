@@ -1,5 +1,11 @@
 @use 'promenljive' as *;
 
+// Oznaka (npr. status izložbe ili karte) u zadatoj boji.
+@mixin oznaka($boja) {
+  color: $boja;
+  border-color: $boja;
+}
+
 // Beli okvir u kome stoje forme, tabele i detalji izložbe.
 @mixin okvir {
   background-color: $papir;
@@ -183,6 +189,80 @@ p {
       outline: 2px solid $akcenat;
       outline-offset: 1px;
     }
+  }
+}
+
+// ---------- kartica ----------
+
+.mreza {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.kartica {
+  @include okvir;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &__slika {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-bottom: 1px solid $ivica;
+  }
+
+  &__telo {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 14px 16px 16px;
+
+    p {
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: $tekst-sporedni;
+    }
+  }
+
+  &__naslov {
+    font-size: 21px;
+    margin-bottom: 2px;
+  }
+
+  &__dno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+}
+
+// ---------- oznaka ----------
+
+.oznaka {
+  display: inline-block;
+  padding: 1px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid;
+  border-radius: 20px;
+  background-color: $papir;
+
+  &--u-toku {
+    @include oznaka($zelena);
+  }
+
+  &--predstoji {
+    @include oznaka($zuta);
+  }
+
+  &--zavrsena {
+    @include oznaka($siva);
   }
 }
 

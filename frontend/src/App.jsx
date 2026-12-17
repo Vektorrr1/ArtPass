@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { pozovi } from './zahtevi';
 import Navigacija from './components/Navigacija';
+import Izlozbe from './pages/Izlozbe';
 import Prijava from './pages/Prijava';
 
 function App() {
@@ -35,7 +36,7 @@ function App() {
 
       <main className="sadrzaj">
         <Routes>
-          <Route path="/" element={<p className="napomena">Izložbe još nisu unete.</p>} />
+          <Route path="/" element={<Izlozbe />} />
           <Route path="/prijava" element={<Prijava posleUspeha={zapamtiPrijavu} />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
