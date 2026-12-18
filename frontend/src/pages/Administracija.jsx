@@ -6,6 +6,7 @@ import Dugme from '../components/Dugme';
 
 const praznaIzlozba = {
   naziv: '',
+  umetnik: '',
   opis: '',
   datumOd: '',
   datumDo: '',
@@ -46,6 +47,7 @@ function Administracija() {
     setIdIzmene(izabrana.id);
     setIzlozba({
       naziv: izabrana.naziv,
+      umetnik: izabrana.umetnik,
       opis: izabrana.opis,
       datumOd: izabrana.datumOd,
       datumDo: izabrana.datumDo,
@@ -117,6 +119,11 @@ function Administracija() {
             vrednost={izlozba.naziv}
             naPromenu={(naziv) => setIzlozba({ ...izlozba, naziv })}
           />
+          <Polje
+            natpis="Umetnik"
+            vrednost={izlozba.umetnik}
+            naPromenu={(umetnik) => setIzlozba({ ...izlozba, umetnik })}
+          />
         </div>
 
         <div className="panel__red">
@@ -165,6 +172,7 @@ function Administracija() {
             <thead>
               <tr>
                 <th>Naziv</th>
+                <th>Umetnik</th>
                 <th>Galerija</th>
                 <th>Trajanje</th>
                 <th>Broj fotografija</th>
@@ -175,6 +183,7 @@ function Administracija() {
               {izlozbe.map((jedna) => (
                 <tr key={jedna.id}>
                   <td>{jedna.naziv}</td>
+                  <td>{jedna.umetnik}</td>
                   <td>
                     {jedna.galerija.naziv}, {jedna.galerija.grad}
                   </td>

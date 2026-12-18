@@ -76,6 +76,7 @@ function Izlozbe() {
         <div className="detalji__opis">
           <span className={'oznaka oznaka--' + status}>{naziviStatusa[status]}</span>
           <h2>{izabrana.naziv}</h2>
+          <p className="detalji__umetnik">{izabrana.umetnik}</p>
           <p>{izabrana.opis}</p>
           <p>
             <strong>Gde:</strong> {galerija.naziv}, {galerija.adresa}, {galerija.grad}
@@ -117,6 +118,7 @@ function Izlozbe() {
               opisSlike={izlozba.naziv}
               naslov={izlozba.naziv}
             >
+              <p className="kartica__podnaslov">{izlozba.umetnik}</p>
               <p>
                 {izlozba.galerija.naziv}, {izlozba.galerija.grad}
               </p>

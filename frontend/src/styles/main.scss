@@ -243,6 +243,10 @@ p {
     margin-bottom: 2px;
   }
 
+  &__podnaslov {
+    font-style: italic;
+  }
+
   &__dno {
     display: flex;
     align-items: center;
@@ -314,6 +318,11 @@ p {
   &__opis h2 {
     font-size: 30px;
     margin-top: 10px;
+  }
+
+  &__umetnik {
+    font-style: italic;
+    color: $tekst-sporedni;
   }
 
   &__dugmad {
