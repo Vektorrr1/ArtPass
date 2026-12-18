@@ -14,4 +14,12 @@ function jeDatum(vrednost) {
   return !isNaN(datum) && datum.toISOString().slice(0, 10) === vrednost;
 }
 
-module.exports = { tekst, jeDatum };
+// Današnji datum u obliku GGGG-MM-DD, istom u kom se čuvaju datumi izložbe.
+function danas() {
+  const sada = new Date();
+  const mesec = String(sada.getMonth() + 1).padStart(2, '0');
+  const dan = String(sada.getDate()).padStart(2, '0');
+  return sada.getFullYear() + '-' + mesec + '-' + dan;
+}
+
+module.exports = { tekst, jeDatum, danas };

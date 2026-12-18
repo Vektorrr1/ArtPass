@@ -1,4 +1,4 @@
-const { Izlozba, Galerija, Fotografija } = require('../models');
+const { Izlozba, Galerija, Fotografija, Prijava } = require('../models');
 const { tekst, jeDatum } = require('../helpers/unos');
 
 // Iz zahteva uzima samo polja izložbe.
@@ -96,6 +96,12 @@ async function obrisiIzlozbu(req, res) {
   const izlozba = await Izlozba.findByPk(req.params.id);
   if (!izlozba) {
     return res.status(404).json({ poruka: 'Izložba ne postoji' });
+  }
+
+  // izložba za koju su posetioci već dobili karte ostaje u bazi
+  const brojPrijava = await Prijava.count({ where: { izlozbaId: izlozba.id } });
+  if (brojPrijava > 0) {
+    return res.status(409).json({ poruka: 'Izložba ima prijave, pa ne može da se obriše' });
   }
 
   // fotografije izložbe baza briše zajedno sa njom
