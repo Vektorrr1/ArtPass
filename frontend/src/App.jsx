@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { pozovi } from './zahtevi';
 import Navigacija from './components/Navigacija';
+import ZasticenaRuta from './components/ZasticenaRuta';
 import Izlozbe from './pages/Izlozbe';
 import Prijava from './pages/Prijava';
+import Administracija from './pages/Administracija';
 
 function App() {
   // prijavljeni korisnik se čuva i u pregledaču, da ostane prijavljen posle osvežavanja
@@ -38,6 +40,14 @@ function App() {
         <Routes>
           <Route path="/" element={<Izlozbe />} />
           <Route path="/prijava" element={<Prijava posleUspeha={zapamtiPrijavu} />} />
+          <Route
+            path="/admin"
+            element={
+              <ZasticenaRuta korisnik={korisnik} uloge={['admin']}>
+                <Administracija />
+              </ZasticenaRuta>
+            }
+          />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>

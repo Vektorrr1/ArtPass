@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import Dugme from './Dugme';
 
-// Meni na vrhu svake stranice.
+// Meni na vrhu svake stranice. Linkovi zavise od uloge prijavljenog korisnika.
 function Navigacija({ korisnik, odjava }) {
   const uloga = korisnik ? korisnik.uloga : null;
 
@@ -16,6 +16,7 @@ function Navigacija({ korisnik, odjava }) {
           <NavLink to="/" end>
             Izložbe
           </NavLink>
+          {uloga === 'admin' && <NavLink to="/admin">Administracija</NavLink>}
         </nav>
 
         {korisnik ? (

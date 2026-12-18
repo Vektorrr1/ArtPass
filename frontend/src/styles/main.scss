@@ -145,6 +145,17 @@ p {
     }
   }
 
+  &--opasno {
+    background-color: $papir;
+    color: $crvena;
+    border-color: $crvena;
+
+    &:hover {
+      background-color: $crvena;
+      color: $papir;
+    }
+  }
+
   &--malo {
     padding: 5px 12px;
     font-size: 14px;
@@ -334,7 +345,24 @@ p {
   }
 }
 
-// ---------- panel za prijavu ----------
+// ---------- paneli sa formama i tabelom ----------
+
+.panel {
+  @include okvir;
+  padding: 20px 22px;
+  margin-top: 22px;
+
+  &__red {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0 16px;
+  }
+
+  &__dugmad {
+    display: flex;
+    gap: 10px;
+  }
+}
 
 .uski-panel {
   @include okvir;
@@ -344,5 +372,39 @@ p {
 
   .napomena {
     margin-top: 16px;
+  }
+}
+
+// na uskom ekranu tabela se pomera levo-desno unutar svog okvira
+.tabela-okvir {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+
+  th,
+  td {
+    padding: 9px 8px;
+    text-align: left;
+    border-bottom: 1px solid $ivica;
+  }
+
+  th {
+    font-size: 13px;
+    color: $tekst-sporedni;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__dugmad {
+    white-space: nowrap;
+    text-align: right;
+
+    .dugme {
+      margin-left: 6px;
+    }
   }
 }
