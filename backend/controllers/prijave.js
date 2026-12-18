@@ -15,7 +15,7 @@ async function mojePrijave(req, res) {
       {
         model: Izlozba,
         as: 'izlozba',
-        attributes: ['id', 'naziv', 'datumOd', 'datumDo'],
+        attributes: ['id', 'naziv', 'umetnik', 'datumOd', 'datumDo'],
         include: [{ model: Galerija, as: 'galerija', attributes: ['naziv', 'adresa', 'grad'] }]
       }
     ],

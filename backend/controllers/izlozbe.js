@@ -5,6 +5,7 @@ const { tekst, jeDatum } = require('../helpers/unos');
 function procitajIzlozbu(podaci) {
   return {
     naziv: tekst(podaci.naziv),
+    umetnik: tekst(podaci.umetnik),
     opis: tekst(podaci.opis),
     datumOd: tekst(podaci.datumOd),
     datumDo: tekst(podaci.datumDo),
@@ -14,12 +15,12 @@ function procitajIzlozbu(podaci) {
 
 // Vraća poruku o grešci, ili null ako su podaci izložbe ispravni.
 async function proveriIzlozbu(izlozba) {
-  if (!izlozba.naziv || !izlozba.opis) {
-    return 'Naziv i opis su obavezni';
+  if (!izlozba.naziv || !izlozba.umetnik || !izlozba.opis) {
+    return 'Naziv, umetnik i opis su obavezni';
   }
 
-  if (izlozba.naziv.length > 255) {
-    return 'Naziv može imati najviše 255 znakova';
+  if (izlozba.naziv.length > 255 || izlozba.umetnik.length > 255) {
+    return 'Naziv i umetnik mogu imati najviše 255 znakova';
   }
 
   if (izlozba.opis.length > 255) {
