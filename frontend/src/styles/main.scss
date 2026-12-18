@@ -286,6 +286,54 @@ p {
   }
 }
 
+// ---------- detalji izabrane izložbe ----------
+
+.detalji {
+  @include okvir;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  padding: 22px;
+  margin-top: 20px;
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__opis h2 {
+    font-size: 30px;
+    margin-top: 10px;
+  }
+
+  &__dugmad {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+}
+
+.pregled {
+  &__slika {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid $ivica;
+    border-radius: $zaobljenje;
+  }
+
+  &__traka {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: $tekst-sporedni;
+  }
+}
+
 // ---------- panel za prijavu ----------
 
 .uski-panel {
