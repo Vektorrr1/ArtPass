@@ -44,8 +44,8 @@ function App() {
           <Route
             path="/karte"
             element={
-              <ZasticenaRuta korisnik={korisnik} uloge={['posetilac']}>
-                <Karte />
+              <ZasticenaRuta korisnik={korisnik} uloge={['posetilac', 'kontrolor']}>
+                <Karte korisnik={korisnik} />
               </ZasticenaRuta>
             }
           />
