@@ -1,3 +1,6 @@
+// podešavanja iz fajla .env (nalog za slanje mejlova) učitavaju se pre svega ostalog
+require('dotenv').config({ quiet: true });
+
 const express = require('express');
 const cors = require('cors');
 const sequelize = require('./db');

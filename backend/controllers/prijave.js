@@ -1,13 +1,15 @@
 const crypto = require('crypto');
+const QRCode = require('qrcode');
 const { Prijava, Izlozba, Galerija, Korisnik } = require('../models');
+const { posaljiPotvrdu } = require('../helpers/mejl');
 const { tekst, danas } = require('../helpers/unos');
 
-// Kod karte, npr. AP-7F3A9C1B.
+// Kod karte, npr. AP-7F3A9C1B. Isti kod se upisuje u QR kod.
 function noviKod() {
   return 'AP-' + crypto.randomBytes(4).toString('hex').toUpperCase();
 }
 
-// Posetilac dobija svoje karte, od najnovije.
+// Posetilac dobija svoje karte. Uz svaku se šalje QR kod kao slika.
 async function mojePrijave(req, res) {
   const prijave = await Prijava.findAll({
     where: { korisnikId: req.korisnik.id },
@@ -22,10 +24,16 @@ async function mojePrijave(req, res) {
     order: [['id', 'DESC']]
   });
 
-  res.json(prijave);
+  const karte = [];
+  for (const prijava of prijave) {
+    const qr = await QRCode.toDataURL(prijava.kod, { width: 220 });
+    karte.push({ ...prijava.toJSON(), qr });
+  }
+
+  res.json(karte);
 }
 
-// Prijava za dolazak: za posetioca se pravi karta sa jedinstvenim kodom.
+// Prijava za dolazak: pravi se karta, a posetiocu se šalje mejl sa potvrdom i QR kodom.
 async function napraviPrijavu(req, res) {
   const podaci = req.body || {};
 
@@ -34,7 +42,9 @@ async function napraviPrijavu(req, res) {
     return res.status(401).json({ poruka: 'Nalog više ne postoji, prijavite se ponovo' });
   }
 
-  const izlozba = await Izlozba.findByPk(Number(podaci.izlozbaId) || 0);
+  const izlozba = await Izlozba.findByPk(Number(podaci.izlozbaId) || 0, {
+    include: [{ model: Galerija, as: 'galerija' }]
+  });
   if (!izlozba) {
     return res.status(404).json({ poruka: 'Izložba ne postoji' });
   }
@@ -56,7 +66,16 @@ async function napraviPrijavu(req, res) {
     izlozbaId: izlozba.id
   });
 
-  res.status(201).json(prijava);
+  // ako slanje mejla ne uspe, prijava ostaje sačuvana, a karta se vidi u aplikaciji
+  let mejlPoslat = true;
+  try {
+    await posaljiPotvrdu(korisnik, izlozba, prijava);
+  } catch (err) {
+    mejlPoslat = false;
+    console.error('Mejl sa potvrdom nije poslat: ' + err.message);
+  }
+
+  res.status(201).json({ ...prijava.toJSON(), mejlPoslat });
 }
 
 // Kontrolor na ulazu unosi kod karte. Važeća karta se označava kao iskorišćena.

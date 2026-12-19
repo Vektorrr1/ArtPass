@@ -19,8 +19,9 @@ async function registracija(req, res) {
     return res.status(400).json({ poruka: 'Ime, email i lozinka su obavezni' });
   }
 
-  if (ime.length > 100) {
-    return res.status(400).json({ poruka: 'Ime može imati najviše 100 znakova' });
+  // ime se ispisuje u mejlu sa potvrdom, pa ne sme da sadrži HTML oznake
+  if (ime.length > 100 || /[<>]/.test(ime)) {
+    return res.status(400).json({ poruka: 'Ime može imati do 100 znakova, bez znakova < i >' });
   }
 
   if (email.length > 255 || !/^\S+@\S+\.\S+$/.test(email)) {
