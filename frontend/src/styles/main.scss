@@ -247,6 +247,13 @@ p {
     font-style: italic;
   }
 
+  &__kod {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
   &__dno {
     display: flex;
     align-items: center;
@@ -255,6 +262,13 @@ p {
     margin-top: auto;
     padding-top: 12px;
   }
+}
+
+// na stranici Karte slika kartice je QR kod, pa mora da se vidi ceo
+.karte .kartica__slika {
+  object-fit: contain;
+  padding: 14px;
+  background-color: $papir;
 }
 
 // ---------- oznaka ----------
@@ -268,7 +282,8 @@ p {
   border-radius: 20px;
   background-color: $papir;
 
-  &--u-toku {
+  &--u-toku,
+  &--vazeca {
     @include oznaka($zelena);
   }
 
@@ -276,7 +291,8 @@ p {
     @include oznaka($zuta);
   }
 
-  &--zavrsena {
+  &--zavrsena,
+  &--iskoriscena {
     @include oznaka($siva);
   }
 }

@@ -16,6 +16,7 @@ function Navigacija({ korisnik, odjava }) {
           <NavLink to="/" end>
             Izložbe
           </NavLink>
+          {uloga === 'posetilac' && <NavLink to="/karte">Moje karte</NavLink>}
           {uloga === 'admin' && <NavLink to="/admin">Administracija</NavLink>}
         </nav>
 

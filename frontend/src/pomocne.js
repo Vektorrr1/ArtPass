@@ -26,7 +26,9 @@ export function statusIzlozbe(izlozba) {
 export const naziviStatusa = {
   predstoji: 'Predstoji',
   'u-toku': 'U toku',
-  zavrsena: 'Završena'
+  zavrsena: 'Završena',
+  vazeca: 'Važeća',
+  iskoriscena: 'Iskorišćena'
 };
 
 // Datum iz baze (2026-12-15) pretvara u oblik koji se koristi kod nas (15.12.2026.)

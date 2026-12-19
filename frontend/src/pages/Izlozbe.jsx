@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { pozovi } from '../zahtevi';
 import { statusIzlozbe, naziviStatusa, trajanje } from '../pomocne';
 import Kartica from '../components/Kartica';
@@ -7,12 +8,14 @@ import Dugme from '../components/Dugme';
 // slika koja se prikazuje dok izložba nema nijednu fotografiju
 const BEZ_FOTOGRAFIJE = '/slike/bez-fotografije.svg';
 
-// Početna stranica: sve izložbe, a za izabranu opis i fotografije.
-function Izlozbe() {
+// Početna stranica: sve izložbe, a za izabranu opis, fotografije i prijava za dolazak.
+function Izlozbe({ korisnik }) {
   const [izlozbe, setIzlozbe] = useState([]);
   const [izabranaId, setIzabranaId] = useState(null);
   const [redniBroj, setRedniBroj] = useState(0);
+  const [poruka, setPoruka] = useState('');
   const [greska, setGreska] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function ucitajIzlozbe() {
@@ -32,6 +35,7 @@ function Izlozbe() {
   function otvori(izlozba) {
     setIzabranaId(izlozba.id);
     setRedniBroj(0);
+    setPoruka('');
     setGreska('');
     window.scrollTo(0, 0);
   }
@@ -42,12 +46,39 @@ function Izlozbe() {
     setRedniBroj((redniBroj + korak + ukupno) % ukupno);
   }
 
+  async function prijaviSe() {
+    // posetilac koji nije prijavljen prvo mora da se prijavi ili napravi nalog
+    if (!korisnik) {
+      navigate('/prijava');
+      return;
+    }
+
+    setPoruka('');
+    setGreska('');
+
+    try {
+      const prijava = await pozovi('POST', '/prijave', { izlozbaId: izabrana.id });
+
+      const uspeh = 'Prijava je uspela. ';
+
+      if (prijava.mejlPoslat) {
+        setPoruka(uspeh + 'Potvrda sa QR kodom je poslata na adresu ' + korisnik.email + '.');
+      } else {
+        setPoruka(uspeh + 'Mejl nije poslat, a karta se nalazi na stranici Moje karte.');
+      }
+    } catch (err) {
+      setGreska(err.message);
+    }
+  }
+
   let detalji = null;
 
   if (izabrana) {
     const status = statusIzlozbe(izabrana);
     const fotografija = izabrana.fotografije[redniBroj];
     const galerija = izabrana.galerija;
+    // prijavu vide posetioci i oni koji još nisu prijavljeni, i to dok izložba nije završena
+    const mozePrijava = status !== 'zavrsena' && (!korisnik || korisnik.uloga === 'posetilac');
 
     detalji = (
       <section className="detalji">
@@ -85,7 +116,12 @@ function Izlozbe() {
             <strong>Kada:</strong> {trajanje(izabrana)}
           </p>
 
+          {status === 'zavrsena' && (
+            <p className="napomena">Izložba je završena, pa prijava više nije moguća.</p>
+          )}
+
           <div className="detalji__dugmad">
+            {mozePrijava && <Dugme naKlik={prijaviSe}>Prijavi se za dolazak</Dugme>}
             <Dugme izgled="sporedno" naKlik={() => setIzabranaId(null)}>
               Zatvori
             </Dugme>
@@ -99,9 +135,10 @@ function Izlozbe() {
     <div>
       <h1>Izložbe</h1>
       <p className="napomena">
-        Izaberite izložbu da biste videli opis i fotografije.
+        Izaberite izložbu da biste videli opis i fotografije i prijavili dolazak.
       </p>
 
+      {poruka && <p className="poruka poruka--uspeh">{poruka}</p>}
       {greska && <p className="poruka poruka--greska">{greska}</p>}
 
       {detalji}

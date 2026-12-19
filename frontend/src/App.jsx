@@ -5,6 +5,7 @@ import Navigacija from './components/Navigacija';
 import ZasticenaRuta from './components/ZasticenaRuta';
 import Izlozbe from './pages/Izlozbe';
 import Prijava from './pages/Prijava';
+import Karte from './pages/Karte';
 import Administracija from './pages/Administracija';
 
 function App() {
@@ -38,8 +39,16 @@ function App() {
 
       <main className="sadrzaj">
         <Routes>
-          <Route path="/" element={<Izlozbe />} />
+          <Route path="/" element={<Izlozbe korisnik={korisnik} />} />
           <Route path="/prijava" element={<Prijava posleUspeha={zapamtiPrijavu} />} />
+          <Route
+            path="/karte"
+            element={
+              <ZasticenaRuta korisnik={korisnik} uloge={['posetilac']}>
+                <Karte />
+              </ZasticenaRuta>
+            }
+          />
           <Route
             path="/admin"
             element={

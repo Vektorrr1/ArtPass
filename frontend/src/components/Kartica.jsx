@@ -1,5 +1,5 @@
 // Kartica sa slikom, naslovom i sadržajem koji se piše između oznaka komponente.
-// Na stranici Izložbe prikazuje jednu izložbu.
+// Na stranici Izložbe prikazuje izložbu, a na stranici Karte kartu sa QR kodom.
 function Kartica({ slika, opisSlike, naslov, children }) {
   return (
     <article className="kartica">
