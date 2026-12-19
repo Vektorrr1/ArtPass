@@ -23,8 +23,8 @@ async function proveriIzlozbu(izlozba) {
     return 'Naziv i umetnik mogu imati najviše 255 znakova';
   }
 
-  if (izlozba.opis.length > 255) {
-    return 'Opis može imati najviše 255 znakova';
+  if (izlozba.opis.length > 5000) {
+    return 'Opis može imati najviše 5000 znakova';
   }
 
   if (!jeDatum(izlozba.datumOd) || !jeDatum(izlozba.datumDo)) {
