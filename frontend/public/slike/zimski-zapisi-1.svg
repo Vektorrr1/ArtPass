@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#cfe3f1" />
+  <path d="M0 300 V210 L110 90 L190 190 L270 70 L400 230 V300 Z" fill="#5d7285" />
+  <path d="M270 70 L232 118 L255 110 L272 130 L290 108 L310 120 Z" fill="#ffffff" />
+  <path d="M110 90 L82 122 L102 116 L114 132 L130 114 Z" fill="#ffffff" />
+  <path d="M0 300 V250 Q200 215 400 250 V300 Z" fill="#f4f8fb" />
+  <path d="M50 60 h4 v4 h-4 Z M150 40 h4 v4 h-4 Z M200 110 h4 v4 h-4 Z M340 60 h4 v4 h-4 Z
+    M320 150 h4 v4 h-4 Z M40 160 h4 v4 h-4 Z M230 30 h4 v4 h-4 Z" fill="#ffffff" />
+</svg>
