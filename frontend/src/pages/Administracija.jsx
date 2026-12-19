@@ -12,13 +12,15 @@ const praznaIzlozba = {
   datumDo: '',
   galerijaId: ''
 };
+const praznaFotografija = { izlozbaId: '', naslov: '', adresa: '' };
 
-// Stranica administratora: unos, izmena i brisanje izložbi.
+// Stranica administratora: unos, izmena i brisanje izložbi i dodavanje fotografija.
 function Administracija() {
   const [izlozbe, setIzlozbe] = useState([]);
   const [galerije, setGalerije] = useState([]);
   const [izlozba, setIzlozba] = useState(praznaIzlozba);
   const [idIzmene, setIdIzmene] = useState(null);
+  const [fotografija, setFotografija] = useState(praznaFotografija);
   const [poruka, setPoruka] = useState('');
   const [greska, setGreska] = useState('');
 
@@ -98,9 +100,35 @@ function Administracija() {
     }
   }
 
+  async function dodajFotografiju(e) {
+    e.preventDefault();
+    ocistiPoruke();
+
+    // id izložbe je deo adrese zahteva, pa izložba mora da bude izabrana
+    if (!fotografija.izlozbaId) {
+      setGreska('Izaberite izložbu kojoj dodajete fotografiju');
+      return;
+    }
+
+    try {
+      const podaci = { naslov: fotografija.naslov, adresa: fotografija.adresa };
+      await pozovi('POST', '/izlozbe/' + fotografija.izlozbaId + '/fotografije', podaci);
+      setFotografija(praznaFotografija);
+      setPoruka('Fotografija je dodata.');
+      await ucitajPodatke();
+    } catch (err) {
+      setGreska(err.message);
+    }
+  }
+
   const izborGalerije = [{ vrednost: '', tekst: 'Izaberite galeriju' }];
   galerije.forEach((galerija) => {
     izborGalerije.push({ vrednost: galerija.id, tekst: galerija.naziv + ', ' + galerija.grad });
+  });
+
+  const izborIzlozbe = [{ vrednost: '', tekst: 'Izaberite izložbu' }];
+  izlozbe.forEach((jedna) => {
+    izborIzlozbe.push({ vrednost: jedna.id, tekst: jedna.naziv });
   });
 
   return (
@@ -161,6 +189,35 @@ function Administracija() {
               Odustani
             </Dugme>
           )}
+        </div>
+      </form>
+
+      <form className="panel" onSubmit={dodajFotografiju}>
+        <h2>Nova fotografija</h2>
+
+        <div className="panel__red">
+          <Polje
+            natpis="Izložba"
+            vrednost={fotografija.izlozbaId}
+            naPromenu={(izlozbaId) => setFotografija({ ...fotografija, izlozbaId })}
+            izbori={izborIzlozbe}
+          />
+          <Polje
+            natpis="Naslov fotografije"
+            vrednost={fotografija.naslov}
+            naPromenu={(naslov) => setFotografija({ ...fotografija, naslov })}
+          />
+        </div>
+
+        <Polje
+          natpis="Adresa slike (link)"
+          vrednost={fotografija.adresa}
+          naPromenu={(adresa) => setFotografija({ ...fotografija, adresa })}
+          primer="https://..."
+        />
+
+        <div className="panel__dugmad">
+          <Dugme tip="submit">Dodaj fotografiju</Dugme>
         </div>
       </form>
 
